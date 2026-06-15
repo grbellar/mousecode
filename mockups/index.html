@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mousecode — mockups</title>
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body class="page">
+  <nav class="switcher">
+    <span class="brand">mousecode mockups</span>
+    <span class="spacer"></span>
+    <a href="index.html" class="active">Index</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="attached.html">Attached</a>
+    <a href="diff.html">Diff</a>
+    <a href="new-worktree.html">New worktree</a>
+  </nav>
+
+  <div class="landing">
+    <h1>mousecode <span class="v">· tui mockups</span></h1>
+    <p class="lede">
+      A fast Rust TUI for managing git worktrees and the Claude sessions running
+      in them. These are static HTML mockups of each screen — for shaping layout,
+      color, and density before any code. Click a card, or use the bar above.
+    </p>
+
+    <div class="cards">
+      <a class="card" href="dashboard.html">
+        <div class="ct">Dashboard — browse</div>
+        <div class="cd">Repo/worktree tree on the left, distilled status of the selected session on the right.</div>
+      </a>
+      <a class="card" href="attached.html">
+        <div class="ct">Attached — live pane</div>
+        <div class="cd">Embedded session: sidebar stays, right pane mirrors the live tmux/Claude output.</div>
+      </a>
+      <a class="card" href="diff.html">
+        <div class="ct">Diff view</div>
+        <div class="cd">File list + diff for a worktree — eyeball what the agent actually changed.</div>
+      </a>
+      <a class="card" href="new-worktree.html">
+        <div class="ct">New worktree</div>
+        <div class="cd">Create branch + worktree and kick off a session, with an optional initial prompt.</div>
+      </a>
+    </div>
+
+    <div class="legend">
+      <span class="li"><span class="s-run">◐</span> <b>running</b> — actively working</span>
+      <span class="li"><span class="s-wait">⏸</span> <b>waiting</b> — needs you (permission / question)</span>
+      <span class="li"><span class="s-done">✓</span> <b>idle / done</b> — awaiting next prompt</span>
+      <span class="li"><span class="s-err">✗</span> <b>error</b></span>
+      <span class="li"><span class="s-none">○</span> <b>no session</b> — worktree only</span>
+    </div>
+  </div>
+</body>
+</html>

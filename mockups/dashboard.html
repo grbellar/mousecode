@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mousecode — dashboard</title>
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body class="page">
+  <nav class="switcher">
+    <span class="brand">mousecode mockups</span>
+    <span class="spacer"></span>
+    <a href="index.html">Index</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="attached.html">Attached</a>
+    <a href="diff.html">Diff</a>
+    <a href="new-worktree.html">New worktree</a>
+  </nav>
+
+  <div class="term">
+    <div class="titlebar">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span class="title"><b>mousecode</b></span>
+      <span class="title-right">
+        ~ · 3 repos
+        <span class="tag focus">tree</span>
+      </span>
+    </div>
+
+    <div class="tui">
+      <div class="pane-row">
+
+        <!-- ── sidebar: repo / worktree tree ── -->
+        <div class="pane sidebar focused">
+          <div class="pane-head">Repos / Worktrees</div>
+          <div class="tree">
+
+            <div class="repo-head">
+              <span class="twist">▾</span>
+              <span class="repo-name">planetary-talent</span>
+              <span class="repo-path">~/infra</span>
+            </div>
+            <div class="wt">
+              <span class="glyph s-done">●</span>
+              <span class="wt-name">main</span>
+              <span class="wt-meta">idle</span>
+            </div>
+            <div class="wt sel">
+              <span class="glyph s-run">◐</span>
+              <span class="wt-name">feat/auth</span>
+              <span class="wt-meta diffstat"><span class="p">+142</span></span>
+            </div>
+            <div class="wt">
+              <span class="glyph s-wait pulse">⏸</span>
+              <span class="wt-name">fix/relay</span>
+              <span class="wt-meta diffstat"><span class="p">+38</span></span>
+            </div>
+
+            <div class="repo-head">
+              <span class="twist">▾</span>
+              <span class="repo-name">mousecode</span>
+              <span class="repo-path">~/mousecode</span>
+            </div>
+            <div class="wt">
+              <span class="glyph s-done">●</span>
+              <span class="wt-name">main</span>
+              <span class="wt-meta">idle</span>
+            </div>
+            <div class="wt">
+              <span class="glyph s-run">◐</span>
+              <span class="wt-name">refactor/events</span>
+              <span class="wt-meta diffstat"><span class="p">+61</span> <span class="m">-12</span></span>
+            </div>
+
+            <div class="repo-head">
+              <span class="twist">▸</span>
+              <span class="repo-name">dotfiles</span>
+              <span class="repo-path dim">3 trees</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── detail: distilled status ── -->
+        <div class="pane main">
+          <div class="detail">
+            <div class="detail-title">feat/auth <span class="sub">· planetary-talent</span></div>
+            <div class="rule"></div>
+
+            <div class="status-line">
+              <span class="state s-run">◐ running</span>
+              <span class="elapsed">2m 14s</span>
+            </div>
+
+            <div>
+              <div class="action"><span class="arrow">⟩</span>Editing relay/handlers.py</div>
+              <div class="quote">"Now I'll wire up the token-refresh path…"</div>
+            </div>
+
+            <div class="stats">
+              <span>tokens <b>48k</b></span>
+              <span>tools <b>12</b></span>
+              <span>diff <b class="s-done">+142</b> <b class="s-err">-27</b></span>
+              <span><b>6</b> files</span>
+            </div>
+
+            <div class="hints">
+              <span class="key"><kbd>↵</kbd>attach</span>
+              <span class="key"><kbd>d</kbd>diff</span>
+              <span class="key"><kbd>l</kbd>logs</span>
+              <span class="key"><kbd>k</kbd>kill</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── status bar ── -->
+      <div class="statusbar">
+        <span class="tally">
+          <span class="s-run">◐ 2 running</span>
+          <span class="s-wait">⏸ 1 waiting</span>
+          <span class="s-done">✓ 4 idle</span>
+        </span>
+        <span class="keys">
+          <span class="key"><kbd>n</kbd>new</span>
+          <span class="key"><kbd>↵</kbd>attach</span>
+          <span class="key"><kbd>j/k</kbd>move</span>
+          <span class="key"><kbd>tab</kbd>focus pane</span>
+          <span class="key"><kbd>/</kbd>search</span>
+          <span class="key"><kbd>?</kbd>help</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

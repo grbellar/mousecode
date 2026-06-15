@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mousecode — diff</title>
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body class="page">
+  <nav class="switcher">
+    <span class="brand">mousecode mockups</span>
+    <span class="spacer"></span>
+    <a href="index.html">Index</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="attached.html">Attached</a>
+    <a href="diff.html" class="active">Diff</a>
+    <a href="new-worktree.html">New worktree</a>
+  </nav>
+
+  <div class="term">
+    <div class="titlebar">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span class="title"><b>mousecode</b> <span style="color:var(--fg-dimmer)">— diff · feat/auth · planetary-talent</span></span>
+      <span class="title-right">
+        <span class="s-done">+142</span> <span class="s-err">-27</span>
+      </span>
+    </div>
+
+    <div class="tui">
+      <div class="diff-row">
+
+        <!-- ── changed files ── -->
+        <div class="filelist">
+          <div class="pane-head">Files</div>
+          <div class="file sel">
+            <span class="ch M">M</span>
+            <span class="fname">relay/handlers.py</span>
+          </div>
+          <div class="file">
+            <span class="ch M">M</span>
+            <span class="fname">relay/auth.py</span>
+          </div>
+          <div class="file">
+            <span class="ch A">A</span>
+            <span class="fname">tests/test_auth.py</span>
+          </div>
+          <div class="file">
+            <span class="ch M">M</span>
+            <span class="fname">relay/cache.py</span>
+          </div>
+          <div class="file">
+            <span class="ch M">M</span>
+            <span class="fname">README.md</span>
+          </div>
+          <div class="summary">6 files · <span class="s-done">+142</span> <span class="s-err">-27</span></div>
+        </div>
+
+        <!-- ── unified diff ── -->
+        <div class="diffbody">
+          <div class="path">relay/handlers.py</div>
+          <div class="dl hunk">@@ -18,6 +18,24 @@ def refresh_token(req):</div>
+          <div class="dl ctx"> def refresh_token(req):</div>
+          <div class="dl ctx">     user = req.user</div>
+          <div class="dl add">+    cached = store.get(user)</div>
+          <div class="dl add">+    if cached and not cached.stale:</div>
+          <div class="dl add">+        return cached.token</div>
+          <div class="dl ctx"> </div>
+          <div class="dl ctx">     resp = upstream.exchange(req.code)</div>
+          <div class="dl del">-    return resp.token</div>
+          <div class="dl add">+    store.put(user, resp.token)</div>
+          <div class="dl add">+    return resp.token</div>
+          <div class="dl ctx"> </div>
+          <div class="dl hunk">@@ -54,3 +72,9 @@ class TokenStore:</div>
+          <div class="dl ctx">     def get(self, user):</div>
+          <div class="dl ctx">         return self._by_user.get(user)</div>
+          <div class="dl add">+</div>
+          <div class="dl add">+    def put(self, user, token):</div>
+          <div class="dl add">+        self._by_user[user] = Entry(token, ts=now())</div>
+        </div>
+
+      </div>
+
+      <div class="statusbar">
+        <span class="tally"><span class="dim">relay/handlers.py · hunk 1 of 2</span></span>
+        <span class="keys">
+          <span class="key"><kbd>j/k</kbd>file</span>
+          <span class="key"><kbd>↵</kbd>open in $EDITOR</span>
+          <span class="key"><kbd>a</kbd>attach session</span>
+          <span class="key"><kbd>w</kbd>wrap</span>
+          <span class="key"><kbd>⎋</kbd>back</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
